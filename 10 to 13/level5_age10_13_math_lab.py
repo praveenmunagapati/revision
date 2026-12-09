@@ -343,6 +343,13 @@ def lesson_geometry():
         print("Interior angle sum:", total, "degrees")
         print("Each regular interior angle:", total / sides)
 
+    print("\nGeometric Construction (Perpendicular Bisector & Equilateral Triangle):")
+    print("1. Draw segment AB from (0, 0) to (4, 0).")
+    print("2. Draw circles of radius 4 centered at A(0, 0) and B(4, 0).")
+    top_y = sqrt(4 ** 2 - 2 ** 2)
+    print(f"3. Upper intersection C = (2, {top_y:.4f}) forms equilateral triangle ABC (all sides = 4).")
+    print("4. Connecting upper & lower intersections constructs the perpendicular bisector x = 2.")
+
 
 # --------------------------------------------------
 # LESSON 9: MEASUREMENT AND VOLUME

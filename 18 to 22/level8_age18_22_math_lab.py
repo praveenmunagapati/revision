@@ -416,6 +416,62 @@ def curve_curvature_2d(
     return abs(xp * ypp - yp * xpp) / denom
 
 
+def ring_zero_divisors(n: int) -> list[tuple[int, int]]:
+    """Return all nonzero pairs (a, b) with a <= b in Z_n such that (a * b) % n == 0."""
+    if n <= 1:
+        raise ValueError("Modulus n must be > 1")
+    return [
+        (a, b)
+        for a in range(1, n)
+        for b in range(a, n)
+        if (a * b) % n == 0
+    ]
+
+
+def kruskal_mst(
+    n_vertices: int, weighted_edges: Sequence[tuple[float, int, int]]
+) -> tuple[float, list[tuple[float, int, int]]]:
+    """Compute a Minimum Spanning Tree via Kruskal's algorithm."""
+    if n_vertices <= 0:
+        raise ValueError("n_vertices must be positive")
+    parent = list(range(n_vertices))
+
+    def find(x: int) -> int:
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    total_weight = 0.0
+    mst: list[tuple[float, int, int]] = []
+    for w, u, v in sorted(weighted_edges):
+        ru, rv = find(u), find(v)
+        if ru != rv:
+            parent[rv] = ru
+            mst.append((w, u, v))
+            total_weight += w
+    return total_weight, mst
+
+
+def one_sample_z_test(sample: Sequence[float], mu0: float) -> dict[str, float]:
+    """Compute sample mean, 95% CI bounds, z-statistic, and two-sided p-value (using sample std)."""
+    if len(sample) < 2:
+        raise ValueError("Need at least two observations")
+    n = len(sample)
+    mean = statistics.mean(sample)
+    se = statistics.stdev(sample) / math.sqrt(n)
+    margin = 1.96 * se
+    z = (mean - mu0) / se if se > 0 else 0.0
+    p_value = math.erfc(abs(z) / math.sqrt(2.0))
+    return {
+        "mean": mean,
+        "ci_low": mean - margin,
+        "ci_high": mean + margin,
+        "z": z,
+        "p_value": p_value,
+    }
+
+
 # ---------------------------------------------------------------------------
 # INTERACTIVE & DEMO LESSONS
 # ---------------------------------------------------------------------------
@@ -468,6 +524,7 @@ def lesson_abstract_algebra(demo: bool = False) -> None:
     invs = {x: zn_inverse(x, mod) for x in range(1, mod)}
     is_field = all(v is not None for v in invs.values())
     print(f"Z_{mod} inverses: {invs} -> Field? {is_field}")
+    print(f"Ring Z_6 zero divisors (a*b == 0 mod 6): {ring_zero_divisors(6)}")
 
 
 def lesson_linear_algebra(demo: bool = False) -> None:
@@ -511,6 +568,8 @@ def lesson_discrete_mathematics(demo: bool = False) -> None:
     psi = (1.0 - math.sqrt(5.0)) / 2.0
     binet = round((phi ** n - psi ** n) / math.sqrt(5.0))
     print(f"F_{n}: recurrence = {a}, Binet formula = {binet}")
+    mst_w, mst_edges = kruskal_mst(4, [(1.0, 0, 1), (4.0, 0, 2), (2.0, 1, 2), (3.0, 2, 3), (5.0, 1, 3)])
+    print(f"Kruskal MST on 4-node weighted graph: weight = {mst_w:g}, edges = {mst_edges}")
 
 
 def lesson_differential_equations(demo: bool = False) -> None:
@@ -566,6 +625,8 @@ def lesson_probability_clt(demo: bool = False) -> None:
     print(f"1000 sample means (n={sample_size}):")
     print(f"  Empirical mean = {statistics.mean(means):.4f} (theory 0.5000)")
     print(f"  Empirical SE   = {statistics.pstdev(means):.4f} (theory {theo_se:.4f})")
+    inf = one_sample_z_test(means[:40], mu0=0.5)
+    print(f"Statistical inference (40 means vs H0: mu=0.5): 95% CI=[{inf['ci_low']:.4f}, {inf['ci_high']:.4f}], p={inf['p_value']:.4f}")
 
 
 def lesson_numerical_methods(demo: bool = False) -> None:
@@ -673,6 +734,9 @@ def run_self_tests() -> bool:
         (euler_totient(15) == 8, "euler_totient"),
         (math.isclose(newton_raphson(lambda x: x * x - 2, lambda x: 2 * x, 1.5), math.sqrt(2), rel_tol=1e-10), "newton_raphson"),
         (math.isclose(curve_curvature_2d(math.cos, math.sin, 0.5), 1.0, rel_tol=1e-4), "curve_curvature_2d"),
+        (ring_zero_divisors(6) == [(2, 3), (3, 4)], "ring_zero_divisors"),
+        (kruskal_mst(4, [(1, 0, 1), (4, 0, 2), (2, 1, 2), (3, 2, 3)])[0] == 6.0, "kruskal_mst"),
+        (one_sample_z_test([9.8, 10.1, 10.0, 10.2, 9.9], 10.0)["p_value"] > 0.05, "one_sample_z_test"),
     ]
     heading("SELF-TESTS")
     passed_all = True

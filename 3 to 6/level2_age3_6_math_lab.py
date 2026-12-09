@@ -142,6 +142,10 @@ def lesson_1(demo: bool = False) -> None:
     print("Number of fruit:", len(fruit))
     print("Apples:", fruit.count("apple"))
 
+    print("\n1-100 NUMBER CHART (tens and counting recognition)")
+    for row_start in range(1, 101, 10):
+        print("  " + " ".join(f"{n:3d}" for n in range(row_start, row_start + 10)))
+
     show_dice_patterns()
     print("\nPRACTICE IDEAS")
     print("- Count 3 spoons, 4 socks, or 5 blocks during everyday routines.")

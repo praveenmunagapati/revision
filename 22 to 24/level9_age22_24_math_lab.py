@@ -312,6 +312,28 @@ def projected_gradient_descent(
     return x
 
 
+def is_ring_ideal_zn(subset: set[int], n: int) -> bool:
+    """Verify whether `subset` is a two-sided ideal of the ring Z_n."""
+    if n <= 0 or not subset or 0 not in subset:
+        return False
+    add_closed = all((a - b) % n in subset for a in subset for b in subset)
+    absorbs = all((r * a) % n in subset for r in range(n) for a in subset)
+    return add_closed and absorbs
+
+
+def conformal_angle_preservation(
+    fn: Callable[[complex], complex], z0: complex, v1: complex, v2: complex, h: float = 1e-6
+) -> tuple[float, float]:
+    """Compare angle (degrees) between pushforward tangent directions under fn at z0."""
+    w1 = (fn(z0 + h * v1) - fn(z0 - h * v1)) / (2.0 * h)
+    w2 = (fn(z0 + h * v2) - fn(z0 - h * v2)) / (2.0 * h)
+    if abs(w1) < 1e-12 or abs(w2) < 1e-12:
+        raise ValueError("Conformal map check requires nonzero directional derivatives")
+    ang_before = math.degrees(abs(cmath.phase(v2 / v1)))
+    ang_after = math.degrees(abs(cmath.phase(w2 / w1)))
+    return ang_before, ang_after
+
+
 # ---------------------------------------------------------------------------
 # INTERACTIVE & DEMO LESSONS
 # ---------------------------------------------------------------------------
@@ -360,6 +382,7 @@ def lesson_advanced_algebra(demo: bool = False) -> None:
     b = (2, 1)  # 2 + 1i in GF(9)
     prod = ((a[0] * b[0] - a[1] * b[1]) % 3, (a[0] * b[1] + a[1] * b[0]) % 3)
     print(f"In GF(9) = F_3[x]/(x^2 + 1): (1 + 2i)*(2 + i) = {prod[0]} + {prod[1]}i")
+    print(f"Ideal 3Z_6 = {{0, 3}} in Z_6 valid ideal? {is_ring_ideal_zn({0, 3}, 6)} | {{0, 1}} ideal? {is_ring_ideal_zn({0, 1}, 6)}")
 
 
 def lesson_topology(demo: bool = False) -> None:
@@ -384,6 +407,8 @@ def lesson_complex_residues(demo: bool = False) -> None:
     res_both = contour_residue(f, center=0j, radius=2.5)
     print(f"Res(1/(z^2+1), z=+i): numerical = {res_plus_i.real:+.6f}{res_plus_i.imag:+.6f}j (exact -0.5j)")
     print(f"Sum of residues inside |z|=2.5: {res_both.real:+.6f}{res_both.imag:+.6f}j (exact 0)")
+    b_ang, a_ang = conformal_angle_preservation(lambda z: z * z, 1.0 + 1j, 1.0 + 0j, 1.0 + 1j)
+    print(f"Conformal check f(z)=z^2 at 1+i: angle before = {b_ang:.2f} deg, after = {a_ang:.2f} deg")
 
 
 def lesson_number_theory(demo: bool = False) -> None:
@@ -547,6 +572,8 @@ def run_self_tests() -> bool:
         (0.0 < u_heat[5] < 1.0, "heat_equation_1d_ftcs"),
         (all(math.isclose(a, b, rel_tol=1e-9) for a, b in zip(pt, back)), "stereographic_charts"),
         (all(math.isclose(v, 1.0, rel_tol=1e-6) for v in opt), "projected_gradient_descent"),
+        (is_ring_ideal_zn({0, 3}, 6) and not is_ring_ideal_zn({0, 1}, 6), "is_ring_ideal_zn"),
+        (math.isclose(*conformal_angle_preservation(lambda z: z * z, 1 + 1j, 1, 1j), rel_tol=1e-6), "conformal_angle_preservation"),
     ]
     heading("SELF-TESTS")
     passed_all = True

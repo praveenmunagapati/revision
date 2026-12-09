@@ -297,6 +297,59 @@ def fermat_number(n: int) -> int:
     return (1 << (1 << n)) + 1
 
 
+def affine_variety_points_mod_p(poly_mod: Callable[[int, int, int], int], p: int) -> list[tuple[int, int]]:
+    """Return all points (x, y) in F_p^2 on the affine algebraic curve poly_mod(x, y, p) == 0."""
+    if p < 2:
+        raise ValueError("Modulus p must be >= 2")
+    return [(x, y) for x in range(p) for y in range(p) if poly_mod(x, y, p) % p == 0]
+
+
+def mle_gaussian(sample: Sequence[float]) -> tuple[float, float]:
+    """Compute Maximum Likelihood Estimates (mu_hat, sigma2_hat) for i.i.d. Normal data."""
+    if not sample:
+        raise ValueError("Sample cannot be empty")
+    n = len(sample)
+    mu_hat = sum(sample) / n
+    sigma2_hat = sum((x - mu_hat) ** 2 for x in sample) / n
+    return mu_hat, sigma2_hat
+
+
+def chi_square_gof(observed: Sequence[float], expected: Sequence[float]) -> float:
+    """Compute Pearson chi-square goodness-of-fit statistic sum((O - E)^2 / E)."""
+    if len(observed) != len(expected) or not observed:
+        raise ValueError("observed and expected must have equal non-empty length")
+    if any(e <= 0 for e in expected):
+        raise ValueError("Expected counts must be positive")
+    return sum(((o - e) ** 2) / e for o, e in zip(observed, expected))
+
+
+def burgers_1d_viscous(
+    u0: Sequence[float], nu: float, dx: float, dt: float, steps: int
+) -> list[float]:
+    """Evolve 1D viscous Burgers fluid equation u_t + u*u_x = nu*u_xx (periodic)."""
+    if nu < 0 or dx <= 0 or dt <= 0 or steps < 0:
+        raise ValueError("Invalid PDE parameters")
+    u = list(u0)
+    n = len(u)
+    for _ in range(steps):
+        nxt = [0.0] * n
+        for i in range(n):
+            u_left = u[(i - 1) % n]
+            u_right = u[(i + 1) % n]
+            adv = u[i] * (u[i] - u_left) / dx if u[i] >= 0 else u[i] * (u_right - u[i]) / dx
+            diff = nu * (u_right - 2.0 * u[i] + u_left) / (dx * dx)
+            nxt[i] = u[i] - dt * adv + dt * diff
+        u = nxt
+    return u
+
+
+def arc_length_functional(ys: Sequence[float], dx: float) -> float:
+    """Compute discrete variational arc-length functional sum sqrt(dx^2 + dy^2)."""
+    if len(ys) < 2 or dx <= 0:
+        raise ValueError("Need at least two y points and positive dx")
+    return sum(math.hypot(dx, ys[i + 1] - ys[i]) for i in range(len(ys) - 1))
+
+
 # ---------------------------------------------------------------------------
 # INTERACTIVE & DEMO LESSONS
 # ---------------------------------------------------------------------------
@@ -367,6 +420,10 @@ def lesson_probability_sde(demo: bool = False) -> None:
 
     # Hoeffding concentration bound for n=200 Bernoulli(0.5) flips, deviation >= 0.1
     print(f"Hoeffding bound P(|mean - 0.5| >= 0.1) for n=200: <= {hoeffding_bound(200, 0.1):.5f}")
+    mu_hat, var_hat = mle_gaussian(finals)
+    print(f"MLE of simulated GBM terminal prices: mu_hat={mu_hat:.2f}, sigma_hat={math.sqrt(var_hat):.2f}")
+    chi2 = chi_square_gof([48, 52, 49, 51], [50, 50, 50, 50])
+    print(f"Chi-square goodness-of-fit (4 balanced bins): stat = {chi2:.3f}")
 
 
 def lesson_geometry(demo: bool = False) -> None:
@@ -385,6 +442,10 @@ def lesson_geometry(demo: bool = False) -> None:
     arc = spherical_geodesic_length(math.pi / 2, 0.0, math.pi / 2, math.pi / 2, radius=1.0)
     print(f"Quarter-equator geodesic on unit sphere: {arc:.6f} (exact pi/2 = {math.pi / 2:.6f})")
 
+    # Algebraic geometry: affine algebraic variety x^2 + y^2 - 1 == 0 over F_7
+    circle_f7 = affine_variety_points_mod_p(lambda x, y, p: (x * x + y * y - 1) % p, 7)
+    print(f"Algebraic geometry variety V(x^2 + y^2 - 1) over F_7: {len(circle_f7)} affine points")
+
 
 def lesson_applied_math(demo: bool = False) -> None:
     heading("6. PhD Specialisation: Applied Mathematics & Transport PDEs")
@@ -397,6 +458,13 @@ def lesson_applied_math(demo: bool = False) -> None:
     print(f"1D Transport u_t + u_x = 0 (pulse started at x=0.30, shifted by +0.50):")
     print(f"  Peak located at x = {peak_idx * dx:.2f} (exact 0.80)")
     print(f"  Mass conservation check: sum(u0)*dx = {sum(u0)*dx:.6f}, sum(u_final)*dx = {sum(u_final)*dx:.6f}")
+
+    # Fluid mechanics (1D viscous Burgers) + Variational principle (minimum arc length)
+    u_fluid = burgers_1d_viscous([0.5 + 0.4 * math.sin(2 * math.pi * i / 20) for i in range(20)], 0.05, 0.05, 0.005, 25)
+    print(f"Fluid Burgers equation max velocity after steepening/diffusion: {max(u_fluid):.4f}")
+    straight_y = [0.1 * i for i in range(11)]
+    wavy_y = [0.1 * i + (0.2 if 0 < i < 10 else 0.0) for i in range(11)]
+    print(f"Variational action: straight = {arc_length_functional(straight_y, 0.1):.4f} < perturbed = {arc_length_functional(wavy_y, 0.1):.4f}")
 
 
 def lesson_research_workflow(demo: bool = False) -> None:
@@ -530,6 +598,10 @@ def run_self_tests() -> bool:
         (math.isclose(spherical_geodesic_length(math.pi / 2, 0.0, math.pi / 2, math.pi / 2), math.pi / 2), "spherical_geodesic"),
         (u_adv == [0.0, 0.0, 1.0, 0.0], "advection_1d_upwind"),
         (fermat_number(5) % 641 == 0, "fermat_number_counterexample"),
+        (len(affine_variety_points_mod_p(lambda x, y, p: (x * x + y * y - 1) % p, 7)) == 8, "affine_variety_points_mod_p"),
+        (mle_gaussian([2.0, 4.0]) == (3.0, 1.0) and chi_square_gof([50, 50], [50, 50]) == 0.0, "statistical_inference"),
+        (len(burgers_1d_viscous([1.0, 0.5, 0.0, 0.5], 0.05, 0.25, 0.01, 5)) == 4, "burgers_1d_viscous"),
+        (arc_length_functional([0.0, 1.0], 1.0) < arc_length_functional([0.0, 0.5, 1.0], 0.5) + 0.5, "arc_length_functional"),
     ]
     heading("SELF-TESTS")
     passed_all = True

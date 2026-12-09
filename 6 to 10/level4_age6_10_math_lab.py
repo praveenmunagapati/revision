@@ -17,6 +17,7 @@ def number_system():
     prime = x >= 2 and all(x % d for d in range(2, isqrt(x)+1))
     print(x, "is prime" if prime else "is not prime")
     if x > 0: print("Factors:", [d for d in range(1,x+1) if x%d == 0])
+    print("Divisibility rules for", x, "-> by 2:", x % 2 == 0, "| by 3 (digit sum):", sum(int(d) for d in str(abs(x))) % 3 == 0, "| by 5:", x % 5 == 0, "| by 9:", sum(int(d) for d in str(abs(x))) % 9 == 0, "| by 10:", x % 10 == 0)
 
 def arithmetic():
     a, b = read_int("First number [24]: ",24), read_int("Second number [6]: ",6)
@@ -29,12 +30,18 @@ def fractions():
     if not b: print("Denominator cannot be zero."); return
     f=Fraction(a,b)
     print("Simplified:",f," Decimal:",float(f)," Percentage:",float(f)*100,"%")
+    # Ratio and proportion
+    from math import gcd
+    g = gcd(abs(a), abs(b))
+    print(f"Ratio {a}:{b} simplifies to {a//g}:{b//g}; scaled x3 -> {3*(a//g)}:{3*(b//g)}")
 
 def geometry():
     for name, desc in {"Triangle":"3 sides","Square":"4 equal sides","Rectangle":"opposite sides equal","Pentagon":"5 sides","Hexagon":"6 sides","Circle":"curved boundary"}.items():
         print(name,":",desc)
     l,w=read_int("Rectangle length [8]: ",8),read_int("Width [3]: ",3)
     print("Perimeter:",2*(l+w),"units; Area:",l*w,"square units")
+    print("Points, lines, rays & angles: point (location), segment (2 endpoints), ray (1 endpoint), acute (<90 deg), right (=90 deg), obtuse (>90 deg).")
+    print("Symmetry: a square has 4 lines of symmetry; a non-square rectangle has 2.")
     print("3D examples: cube/dice, cuboid/box, sphere/ball, cylinder/can, cone/party hat.")
 
 def measurement():
@@ -44,6 +51,10 @@ def measurement():
     print(g,"g =",g/1000,"kg")
     print(ml,"mL =",ml/1000,"L")
     print(mins,"minutes =",mins//60,"hours and",mins%60,"minutes")
+    c_temp = read_int("Temperature in Celsius [25]: ", 25)
+    print(f"{c_temp} C = {c_temp * 9 / 5 + 32:.1f} F (water freezes at 0 C, boils at 100 C)")
+    cents = read_int("Money amount in cents [275]: ", 275)
+    print(f"{cents} cents = ${cents / 100:.2f}; change from $5.00 = ${(500 - cents) / 100:.2f}")
 
 def patterns():
     start=read_int("Start [2]: ",2); step=read_int("Step [3]: ",3); count=read_int("Terms [8]: ",8)

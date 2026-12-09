@@ -120,6 +120,18 @@ def compose(
     return lambda x: f(g(x))
 
 
+def special_function_values(x: float) -> dict[str, float]:
+    """Evaluate common special functions: abs, signum, floor, ceil, and smooth step."""
+    signum = 1.0 if x > 0 else (-1.0 if x < 0 else 0.0)
+    return {
+        "abs": abs(x),
+        "signum": signum,
+        "floor": float(math.floor(x)),
+        "ceil": float(math.ceil(x)),
+        "sigmoid": 1.0 / (1.0 + math.exp(-x)),
+    }
+
+
 def numerical_derivative(
     f: Callable[[float], float], x: float, h: float = 1e-6
 ) -> float:
@@ -351,6 +363,7 @@ def lesson_functions(demo: bool = False) -> None:
     t = 5.0
     growth = math.exp(0.2 * t)
     print(f"Exponential & log inverse: exp(0.2 * {t:g}) = {growth:.4f}, ln(growth)/0.2 = {math.log(growth)/0.2:.4f}")
+    print("Special functions at -2.3:", {k: round(v, 4) for k, v in special_function_values(-2.3).items()})
 
 
 def lesson_calculus_derivatives(demo: bool = False) -> None:
@@ -570,6 +583,7 @@ def run_self_tests() -> bool:
     checks = [
         (relation_properties([0, 1, 2], {(0, 0), (1, 1), (2, 2), (0, 2), (2, 0)})["equivalence"], "relation_properties"),
         (compose(lambda x: 2 * x + 1, lambda x: x * x)(3) == 19, "compose"),
+        (special_function_values(-2.3)["floor"] == -3.0 and special_function_values(-2.3)["signum"] == -1.0, "special_function_values"),
         (math.isclose(numerical_derivative(lambda x: x ** 3, 2.0), 12.0, rel_tol=1e-6), "numerical_derivative"),
         (math.isclose(numerical_integral(lambda x: 2 * x, 1.0, 4.0, 100), 15.0, rel_tol=1e-9), "numerical_integral"),
         (cmath.isclose(dm, direct, rel_tol=1e-9), "de_moivre"),
