@@ -2,6 +2,18 @@
 
 An end-to-end, standard-library-only Python and Jupyter curriculum mapping every developmental stage and mathematical branch from [Mathematics Learning Journey.pdf](Mathematics%20Learning%20Journey.pdf) and [The Mathematics Learning Path.png](The%20Mathematics%20Learning%20Path.png).
 
+## Unified Top-Level Lab & Workbook (Birth to PhD)
+
+- **`mathematics_learning_journey_lab.py`** — Single-file amalgamated Python laboratory combining all 9 chronological stages (`0–3` through `24–30+`, 105 modules) with a two-tier interactive explorer, `--all` grand tour, `--stage <1..9>`, `--lesson <N>`, `--map`, and `--self-test`.
+- **`mathematics_learning_journey_workbook.ipynb`** — Complete Birth-to-PhD illustrated Jupyter workbook with a panoramic SVG roadmap and inline vector SVG illustrations for every stage.
+
+```bash
+python mathematics_learning_journey_lab.py              # interactive Birth-to-PhD explorer
+python mathematics_learning_journey_lab.py --all        # run all 9 stages (105 modules)
+python mathematics_learning_journey_lab.py --stage 5 --lesson 2
+python mathematics_learning_journey_lab.py --self-test  # verify all 54 checks across Stages 1-9
+```
+
 ## Stage Packs
 
 | Stage | Age Band | Folder | Python Lab | Jupyter Workbook | Infographic |
@@ -28,10 +40,10 @@ An end-to-end, standard-library-only Python and Jupyter curriculum mapping every
 
 ## Running Any Pack
 
-Every Python lab runs on **Python 3 standard library only** (`pip install` not required):
+Every Python lab runs on **Python 3 standard library only** (`pip install` not required), and all 9 Jupyter workbooks include pre-rendered inline vector **SVG illustrations** alongside runnable code and worked examples:
 
 ```bash
 python "<folder>/<lab_script>.py"
 ```
 
-Levels `3 to 6` and `13 to 16` through `24 to 30` also support `--all`, `--lesson <N>`, and `--self-test`.
+All 9 labs support `--all`, `--lesson <N>`, and `--self-test` for non-interactive demonstrations and automated checks.

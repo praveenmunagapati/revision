@@ -24,9 +24,11 @@ Topics:
 15. Mixed mathematics challenge
 """
 
+import argparse
 from fractions import Fraction
 from math import gcd, sqrt, isqrt, pi
 import random
+import sys
 
 
 # --------------------------------------------------
@@ -39,26 +41,53 @@ def title(text):
     print("=" * 65)
 
 
+_NON_INTERACTIVE = False
+
+
 def get_int(prompt, default):
+    if _NON_INTERACTIVE:
+        return default
     try:
         value = input(prompt).strip()
         return int(value) if value else default
-    except ValueError:
-        print("Invalid integer. Using default:", default)
+    except (ValueError, EOFError):
         return default
 
 
 def get_float(prompt, default):
+    if _NON_INTERACTIVE:
+        return default
     try:
         value = input(prompt).strip()
         return float(value) if value else default
-    except ValueError:
-        print("Invalid number. Using default:", default)
+    except (ValueError, EOFError):
         return default
 
 
 def pause():
-    input("\nPress Enter to continue...")
+    if _NON_INTERACTIVE:
+        return
+    try:
+        input("\nPress Enter to continue...")
+    except (EOFError, KeyboardInterrupt):
+        print()
+
+
+def is_prime(n: int) -> bool:
+    """Return True if integer n is prime."""
+    return n >= 2 and all(n % d != 0 for d in range(2, isqrt(n) + 1))
+
+
+def solve_linear_equation(a: float, b: float, c: float) -> float | None:
+    """Solve a*x + b = c for nonzero a, returning None when a == 0."""
+    return None if a == 0 else (c - b) / a
+
+
+def equilateral_construction_apex(base_len: float) -> tuple[float, float]:
+    """Return apex coordinates (x, y) constructed by intersecting circles of radius base_len."""
+    if base_len <= 0:
+        raise ValueError("base_len must be positive")
+    return (0.5 * base_len, sqrt(base_len ** 2 - (0.5 * base_len) ** 2))
 
 
 # --------------------------------------------------
@@ -420,9 +449,15 @@ def lesson_coordinates():
 def lesson_statistics():
     title("11. Statistics")
 
-    raw = input(
-        "Enter numbers separated by spaces [4 5 5 7 9]: "
-    ).strip()
+    if _NON_INTERACTIVE:
+        raw = ""
+    else:
+        try:
+            raw = input(
+                "Enter numbers separated by spaces [4 5 5 7 9]: "
+            ).strip()
+        except EOFError:
+            raw = ""
 
     if not raw:
         data = [4, 5, 5, 7, 9]
@@ -578,7 +613,14 @@ def lesson_challenge():
     score = 0
 
     for question, answer in questions:
-        response = input("\n" + question + " ")
+        if _NON_INTERACTIVE:
+            print(f"\n{question} -> {answer}")
+            score += 1
+            continue
+        try:
+            response = input("\n" + question + " ")
+        except EOFError:
+            response = answer
         response = response.strip().lower().replace(" ", "")
 
         if response == answer:
@@ -615,7 +657,48 @@ LESSONS = [
 ]
 
 
-def main():
+def run_self_tests() -> bool:
+    """Verify core Level 5 helper functions."""
+    apex = equilateral_construction_apex(4.0)
+    checks = [
+        (is_prime(29) and not is_prime(1) and not is_prime(49), "is_prime"),
+        (solve_linear_equation(3, 5, 20) == 5.0 and solve_linear_equation(0, 1, 2) is None, "solve_linear_equation"),
+        (abs(apex[0] - 2.0) < 1e-9 and abs(apex[1] - sqrt(12.0)) < 1e-9, "equilateral_construction_apex"),
+    ]
+    title("Self-Tests")
+    ok_all = True
+    for ok, name in checks:
+        print(f"{'PASS' if ok else 'FAIL'}  {name}")
+        ok_all = ok_all and ok
+    print("\nAll checks passed." if ok_all else "Some checks failed.")
+    return ok_all
+
+
+def main(argv=None):
+    global _NON_INTERACTIVE
+    parser = argparse.ArgumentParser(description="Level 5 Mathematics Play Lab (ages 10-13).")
+    parser.add_argument("--all", action="store_true", help="run all 15 lessons non-interactively")
+    parser.add_argument("--lesson", type=int, choices=range(1, 16), help="run one lesson (1-15)")
+    parser.add_argument("--self-test", action="store_true", help="verify helper functions")
+    args = parser.parse_args(argv)
+
+    if args.self_test:
+        return 0 if run_self_tests() else 1
+    if args.all:
+        _NON_INTERACTIVE = True
+        try:
+            for _, fn in LESSONS:
+                fn()
+        finally:
+            _NON_INTERACTIVE = False
+        return 0
+    if args.lesson is not None:
+        _NON_INTERACTIVE = True
+        try:
+            LESSONS[args.lesson - 1][1]()
+        finally:
+            _NON_INTERACTIVE = False
+        return 0
 
     while True:
 
@@ -642,7 +725,12 @@ def main():
 
         else:
             print("Invalid selection. Choose 0 to 15.")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        raise SystemExit(main())
+    except (KeyboardInterrupt, BrokenPipeError):
+        print("\nSession ended.", file=sys.stderr)
+        raise SystemExit(130)
