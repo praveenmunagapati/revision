@@ -6,6 +6,7 @@ An end-to-end, standard-library-only Python and Jupyter curriculum mapping every
 
 - **`mathematics_learning_journey_lab.py`** — Single-file amalgamated Python laboratory combining all 9 chronological stages (`0–3` through `24–30+`, 105 modules) with a two-tier interactive explorer, `--all` grand tour, `--stage <1..9>`, `--lesson <N>`, `--map`, and `--self-test`.
 - **`mathematics_learning_journey_workbook.ipynb`** — Complete Birth-to-PhD illustrated Jupyter workbook with a panoramic SVG roadmap and inline vector SVG illustrations for every stage.
+- **`The Complete Mathematics Learning Journey (All Ages).png`** — 5120×4263 (21.8 MP) stitched mega-poster combining all 9 chronological stage infographics (`0–3` through `24–30+`).
 
 ```bash
 python mathematics_learning_journey_lab.py              # interactive Birth-to-PhD explorer
