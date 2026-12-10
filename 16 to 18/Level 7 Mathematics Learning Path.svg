@@ -1,0 +1,276 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#f8fafc"/>
+    </linearGradient>
+    <linearGradient id="bannerBlue" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1d4ed8"/>
+      <stop offset="50%" stop-color="#1e40af"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="purpleGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#5b21b6"/>
+    </linearGradient>
+    <filter id="softShadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#0f172a" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="900" fill="#f1f5f9"/>
+    <!-- Top Hero Header -->
+  <rect width="1200" height="174" fill="url(#skyGrad)"/>
+  <rect x="0" y="168" width="1200" height="6" fill="#cbd5e1"/>
+
+  <!-- Illustrated Classroom / Chalkboard Scene (Left) -->
+  <g transform="translate(18,12)">
+    <rect width="318" height="148" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+    <rect x="82" y="10" width="218" height="92" rx="6" fill="#14532d" stroke="#92400e" stroke-width="4"/>
+    <text x="191" y="36" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#fef08a">Level 7 – Mathematics Learning Path</text>
+    <text x="191" y="58" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#bbf7d0">Age 16 – 18</text>
+    <polygon points="108,88 158,88 108,58" fill="none" stroke="#38bdf8" stroke-width="2"/>
+    <path d="M 188 86 Q 230 40 272 86" fill="none" stroke="#f472b6" stroke-width="2"/>
+    <!-- Student 1 & Student 2 + Laptop -->
+    <circle cx="48" cy="64" r="18" fill="#fed7aa" stroke="#7c2d12" stroke-width="1.5"/>
+    <path d="M 32 58 Q 48 40 64 58" fill="#451a03"/>
+    <circle cx="42" cy="63" r="2" fill="#0f172a"/><circle cx="54" cy="63" r="2" fill="#0f172a"/>
+    <path d="M 28 118 Q 48 86 68 118 Z" fill="#2563eb"/>
+    <circle cx="116" cy="76" r="16" fill="#fecaca" stroke="#7c2d12" stroke-width="1.5"/>
+    <path d="M 100 72 Q 116 54 132 72" fill="#7c2d12"/>
+    <path d="M 98 118 Q 116 92 134 118 Z" fill="#ec4899"/>
+    <rect x="16" y="114" width="286" height="28" rx="4" fill="#d97706"/>
+    <polygon points="184,114 252,114 260,82 192,82" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+    <circle cx="222" cy="98" r="7" fill="#3b82f6"/><circle cx="225" cy="100" r="3.5" fill="#facc15"/>
+  </g>
+
+  <!-- Central Curved Title Banner -->
+  <g transform="translate(352,14)" filter="url(#softShadow)">
+    <rect width="468" height="104" rx="22" fill="url(#bannerBlue)" stroke="#facc15" stroke-width="3"/>
+    <text x="234" y="34" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="800" fill="#ffffff">Level 7 – Mathematics Learning Path</text>
+    <text x="234" y="76" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="900" fill="#fde047">Age 16 – 18</text>
+    <rect x="24" y="106" width="420" height="30" rx="15" fill="url(#goldGrad)" stroke="#b45309" stroke-width="1.8"/>
+    <text x="234" y="126" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="800" fill="#1e293b">Go Deeper • Calculus • Vectors • Complex Numbers • Code</text>
+  </g>
+
+  <!-- What You'll Learn Box + Gold Badge (Right) -->
+  <g transform="translate(836,12)" filter="url(#softShadow)">
+    <rect width="234" height="152" rx="12" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+    <text x="117" y="21" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="800" fill="#0f172a">What You&#x27;ll Learn?</text>
+    <line x1="12" y1="27" x2="222" y2="27" stroke="#fde68a" stroke-width="1.5"/>
+    <circle cx="18" cy="38" r="5.5" fill="#22c55e"/><path d="M 15.5 38 L 17.5 40 L 21 35.5" fill="none" stroke="#fff" stroke-width="1.6"/><text x="29" y="42" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#1e293b">Sets &amp; Equivalence Relations</text><circle cx="18" cy="58" r="5.5" fill="#22c55e"/><path d="M 15.5 58 L 17.5 60 L 21 55.5" fill="none" stroke="#fff" stroke-width="1.6"/><text x="29" y="62" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#1e293b">Functions &amp; Calculus</text><circle cx="18" cy="78" r="5.5" fill="#22c55e"/><path d="M 15.5 78 L 17.5 80 L 21 75.5" fill="none" stroke="#fff" stroke-width="1.6"/><text x="29" y="82" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#1e293b">Complex Numbers &amp; Matrices</text><circle cx="18" cy="98" r="5.5" fill="#22c55e"/><path d="M 15.5 98 L 17.5 100 L 21 95.5" fill="none" stroke="#fff" stroke-width="1.6"/><text x="29" y="102" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#1e293b">Conics &amp; Trigonometry</text><circle cx="18" cy="118" r="5.5" fill="#22c55e"/><path d="M 15.5 118 L 17.5 120 L 21 115.5" fill="none" stroke="#fff" stroke-width="1.6"/><text x="29" y="122" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#1e293b">2D &amp; 3D Vectors</text><circle cx="18" cy="138" r="5.5" fill="#22c55e"/><path d="M 15.5 138 L 17.5 140 L 21 135.5" fill="none" stroke="#fff" stroke-width="1.6"/><text x="29" y="142" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#1e293b">Bayes &amp; Combinatorics</text>
+  </g>
+  <g transform="translate(1078,18)" filter="url(#softShadow)">
+    <circle cx="58" cy="48" r="46" fill="url(#goldGrad)" stroke="#b45309" stroke-width="2.5"/>
+    <text x="58" y="36" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.8" font-weight="800" fill="#1e293b">Think Like a</text><text x="58" y="52" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.8" font-weight="800" fill="#1e293b">Mathematician!</text>
+    <!-- Trophy -->
+    <path d="M 42 108 L 74 108 L 66 130 L 50 130 Z" fill="#f59e0b" stroke="#b45309" stroke-width="1.5"/>
+    <rect x="44" y="130" width="28" height="10" rx="2" fill="#92400e"/>
+  </g>
+    <!-- Card 1 -->
+  <g transform="translate(20,186)" filter="url(#softShadow)">
+    <rect width="280" height="174" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <path d="M 12 0 L 268 0 Q 280 0 280 12 L 280 30 L 0 30 L 0 12 Q 0 0 12 0 Z" fill="#2563eb"/>
+    <text x="140.0" y="20" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">1. Sets &amp; Relations</text>
+    <g transform="translate(8,32)">
+      <circle cx="72" cy="40" r="24" fill="#93c5fd" fill-opacity="0.7" stroke="#1d4ed8"/><circle cx="104" cy="40" r="24" fill="#fdba74" fill-opacity="0.7" stroke="#ea580c"/><text x="194" y="34" text-anchor="middle" font-family="Segoe UI" font-size="14" font-weight="800" fill="#1e3a8a">A ∪ B  |  A ∩ B</text><text x="194" y="54" text-anchor="middle" font-family="Segoe UI" font-size="11">Equivalence Relation</text>
+    </g>
+    <rect x="8" y="114" width="264" height="52" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1"/>
+    <rect x="8" y="114" width="264" height="15" rx="6" fill="#cbd5e1"/>
+    <circle cx="19" cy="121.5" r="4" fill="#2563eb"/><circle cx="22" cy="121.5" r="2.2" fill="#facc15"/>
+    <text x="30" y="125" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#1e293b">Python</text>
+    <text x="15" y="142" font-family="Consolas, Courier New, monospace" font-size="10.2" font-weight="600" fill="#0f172a">A, B = {1, 2, 3}, {2, 3, 4}</text>
+    <text x="15" y="158" font-family="Consolas, Courier New, monospace" font-size="10.2" font-weight="600" fill="#0f172a">print(A | B, A &amp; B)</text>
+  </g>
+  <!-- Card 2 -->
+  <g transform="translate(312,186)" filter="url(#softShadow)">
+    <rect width="280" height="174" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <path d="M 12 0 L 268 0 Q 280 0 280 12 L 280 30 L 0 30 L 0 12 Q 0 0 12 0 Z" fill="#16a34a"/>
+    <text x="140.0" y="20" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">2. Inverse &amp; Special Funcs</text>
+    <g transform="translate(8,32)">
+      <text x="64" y="42" text-anchor="middle" font-family="Segoe UI" font-size="15" font-weight="800" fill="#166534">f(g(x))</text><line x1="146" y1="62" x2="236" y2="18" stroke="#64748b" stroke-dasharray="3"/><path d="M 146 54 Q 186 48 206 16" fill="none" stroke="#16a34a" stroke-width="2"/><path d="M 164 62 Q 178 32 234 26" fill="none" stroke="#2563eb" stroke-width="2"/>
+    </g>
+    <rect x="8" y="114" width="264" height="52" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1"/>
+    <rect x="8" y="114" width="264" height="15" rx="6" fill="#cbd5e1"/>
+    <circle cx="19" cy="121.5" r="4" fill="#2563eb"/><circle cx="22" cy="121.5" r="2.2" fill="#facc15"/>
+    <text x="30" y="125" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#1e293b">Python</text>
+    <text x="15" y="142" font-family="Consolas, Courier New, monospace" font-size="10.2" font-weight="600" fill="#0f172a">import math</text>
+    <text x="15" y="158" font-family="Consolas, Courier New, monospace" font-size="10.2" font-weight="600" fill="#0f172a">print(math.log(math.exp(2)))</text>
+  </g>
+  <!-- Card 3 -->
+  <g transform="translate(604,186)" filter="url(#softShadow)">
+    <rect width="280" height="174" rx="12" fill="#fdf2f8" stroke="#db2777" stroke-width="2"/>
+    <path d="M 12 0 L 268 0 Q 280 0 280 12 L 280 30 L 0 30 L 0 12 Q 0 0 12 0 Z" fill="#db2777"/>
+    <text x="140.0" y="20" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">3. Limits &amp; Differentiation</text>
+    <g transform="translate(8,32)">
+      <text x="86" y="44" text-anchor="middle" font-family="Segoe UI" font-size="15" font-weight="800" fill="#831843">d/dx (x²) = 2x</text><path d="M 166 20 Q 204 82 242 20" fill="none" stroke="#2563eb" stroke-width="2"/><line x1="186" y1="62" x2="246" y2="24" stroke="#ef4444" stroke-width="2"/>
+    </g>
+    <rect x="8" y="114" width="264" height="52" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1"/>
+    <rect x="8" y="114" width="264" height="15" rx="6" fill="#cbd5e1"/>
+    <circle cx="19" cy="121.5" r="4" fill="#2563eb"/><circle cx="22" cy="121.5" r="2.2" fill="#facc15"/>
+    <text x="30" y="125" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#1e293b">Python</text>
+    <text x="15" y="142" font-family="Consolas, Courier New, monospace" font-size="10.2" font-weight="600" fill="#0f172a">def df(f, x, h=1e-5):</text>
+    <text x="15" y="158" font-family="Consolas, Courier New, monospace" font-size="10.2" font-weight="600" fill="#0f172a">    return (f(x+h)-f(x-h))/(2*h)</text>
+  </g>
+  <!-- Card 4 -->
+  <g transform="translate(896,186)" filter="url(#softShadow)">
+    <rect width="280" height="174" rx="12" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+    <path d="M 12 0 L 268 0 Q 280 0 280 12 L 280 30 L 0 30 L 0 12 Q 0 0 12 0 Z" fill="#0d9488"/>
+    <text x="140.0" y="20" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">4. Integration &amp; Area</text>
+    <g transform="translate(8,32)">
+      <text x="84" y="44" text-anchor="middle" font-family="Segoe UI" font-size="15" font-weight="800" fill="#115e59">∫ 2x dx = x² + C</text><polygon points="168,62 168,46 236,20 236,62" fill="#99f6e4" stroke="#0f766e" stroke-width="2"/>
+    </g>
+    <rect x="8" y="114" width="264" height="52" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1"/>
+    <rect x="8" y="114" width="264" height="15" rx="6" fill="#cbd5e1"/>
+    <circle cx="19" cy="121.5" r="4" fill="#2563eb"/><circle cx="22" cy="121.5" r="2.2" fill="#facc15"/>
+    <text x="30" y="125" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#1e293b">Python</text>
+    <text x="15" y="142" font-family="Consolas, Courier New, monospace" font-size="10.2" font-weight="600" fill="#0f172a">dx = 0.01</text>
+    <text x="15" y="158" font-family="Consolas, Courier New, monospace" font-size="10.2" font-weight="600" fill="#0f172a">area = sum(2*x*dx for x in xs)</text>
+  </g>
+  <!-- Card 5 -->
+  <g transform="translate(20,370)" filter="url(#softShadow)">
+    <rect width="280" height="174" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+    <path d="M 12 0 L 268 0 Q 280 0 280 12 L 280 30 L 0 30 L 0 12 Q 0 0 12 0 Z" fill="#ea580c"/>
+    <text x="140.0" y="20" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">5. Complex Numbers</text>
+    <g transform="translate(8,32)">
+      <line x1="32" y1="54" x2="108" y2="54" stroke="#64748b"/><line x1="62" y1="16" x2="62" y2="66" stroke="#64748b"/><line x1="62" y1="54" x2="96" y2="26" stroke="#ea580c" stroke-width="2.5"/><text x="184" y="36" text-anchor="middle" font-family="Segoe UI" font-size="14" font-weight="800" fill="#9a3412">e^(iπ) + 1 = 0</text><text x="184" y="54" text-anchor="middle" font-family="Segoe UI" font-size="11">De Moivre (r cis θ)ⁿ</text>
+    </g>
+    <rect x="8" y="114" width="264" height="52" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1"/>
+    <rect x="8" y="114" width="264" height="15" rx="6" fill="#cbd5e1"/>
+    <circle cx="19" cy="121.5" r="4" fill="#2563eb"/><circle cx="22" cy="121.5" r="2.2" fill="#facc15"/>
+    <text x="30" y="125" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#1e293b">Python</text>
+    <text x="15" y="142" font-family="Consolas, Courier New, monospace" font-size="10.2" font-weight="600" fill="#0f172a">z = 3 + 4j</text>
+    <text x="15" y="158" font-family="Consolas, Courier New, monospace" font-size="10.2" font-weight="600" fill="#0f172a">print(abs(z), z**2)</text>
+  </g>
+  <!-- Card 6 -->
+  <g transform="translate(312,370)" filter="url(#softShadow)">
+    <rect width="280" height="174" rx="12" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+    <path d="M 12 0 L 268 0 Q 280 0 280 12 L 280 30 L 0 30 L 0 12 Q 0 0 12 0 Z" fill="#0284c7"/>
+    <text x="140.0" y="20" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">6. Matrices &amp; Determinants</text>
+    <g transform="translate(8,32)">
+      <text x="132" y="30" text-anchor="middle" font-family="Segoe UI" font-size="14" font-weight="800" fill="#0c4a6e">det(A) = ad - bc</text><text x="132" y="54" text-anchor="middle" font-family="Segoe UI" font-size="13" font-weight="700" fill="#0369a1">A x = b  →  x = A⁻¹b</text>
+    </g>
+    <rect x="8" y="114" width="264" height="52" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1"/>
+    <rect x="8" y="114" width="264" height="15" rx="6" fill="#cbd5e1"/>
+    <circle cx="19" cy="121.5" r="4" fill="#2563eb"/><circle cx="22" cy="121.5" r="2.2" fill="#facc15"/>
+    <text x="30" y="125" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#1e293b">Python</text>
+    <text x="15" y="142" font-family="Consolas, Courier New, monospace" font-size="10.2" font-weight="600" fill="#0f172a">det = a*d - b*c</text>
+    <text x="15" y="158" font-family="Consolas, Courier New, monospace" font-size="10.2" font-weight="600" fill="#0f172a">print(&quot;det =&quot;, det)</text>
+  </g>
+  <!-- Card 7 -->
+  <g transform="translate(604,370)" filter="url(#softShadow)">
+    <rect width="280" height="174" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <path d="M 12 0 L 268 0 Q 280 0 280 12 L 280 30 L 0 30 L 0 12 Q 0 0 12 0 Z" fill="#2563eb"/>
+    <text x="140.0" y="20" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">7. Trig Identities &amp; Eqns</text>
+    <g transform="translate(8,32)">
+      <text x="86" y="42" text-anchor="middle" font-family="Segoe UI" font-size="13" font-weight="800" fill="#1e3a8a">sin(2x) = 2 sin x cos x</text><path d="M 164 40 Q 184 14 204 40 T 244 40" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+    </g>
+    <rect x="8" y="114" width="264" height="52" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1"/>
+    <rect x="8" y="114" width="264" height="15" rx="6" fill="#cbd5e1"/>
+    <circle cx="19" cy="121.5" r="4" fill="#2563eb"/><circle cx="22" cy="121.5" r="2.2" fill="#facc15"/>
+    <text x="30" y="125" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#1e293b">Python</text>
+    <text x="15" y="142" font-family="Consolas, Courier New, monospace" font-size="10.2" font-weight="600" fill="#0f172a">import math</text>
+    <text x="15" y="158" font-family="Consolas, Courier New, monospace" font-size="10.2" font-weight="600" fill="#0f172a">print(math.sin(2*x))</text>
+  </g>
+  <!-- Card 8 -->
+  <g transform="translate(896,370)" filter="url(#softShadow)">
+    <rect width="280" height="174" rx="12" fill="#faf5ff" stroke="#7c3aed" stroke-width="2"/>
+    <path d="M 12 0 L 268 0 Q 280 0 280 12 L 280 30 L 0 30 L 0 12 Q 0 0 12 0 Z" fill="#7c3aed"/>
+    <text x="140.0" y="20" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">8. Circles &amp; Conics</text>
+    <g transform="translate(8,32)">
+      <ellipse cx="58" cy="40" rx="34" ry="18" fill="none" stroke="#7c3aed" stroke-width="2"/><path d="M 114 54 Q 134 10 154 54" fill="none" stroke="#7c3aed" stroke-width="2"/><path d="M 192 22 Q 214 40 192 58 M 234 22 Q 212 40 234 58" fill="none" stroke="#7c3aed" stroke-width="2"/>
+    </g>
+    <rect x="8" y="114" width="264" height="52" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1"/>
+    <rect x="8" y="114" width="264" height="15" rx="6" fill="#cbd5e1"/>
+    <circle cx="19" cy="121.5" r="4" fill="#2563eb"/><circle cx="22" cy="121.5" r="2.2" fill="#facc15"/>
+    <text x="30" y="125" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#1e293b">Python</text>
+    <text x="15" y="142" font-family="Consolas, Courier New, monospace" font-size="10.2" font-weight="600" fill="#0f172a">import math</text>
+    <text x="15" y="158" font-family="Consolas, Courier New, monospace" font-size="10.2" font-weight="600" fill="#0f172a">e = math.sqrt(a*a - b*b) / a</text>
+  </g>
+  <!-- Card 9 -->
+  <g transform="translate(20,554)" filter="url(#softShadow)">
+    <rect width="280" height="174" rx="12" fill="#f7fee7" stroke="#65a30d" stroke-width="2"/>
+    <path d="M 12 0 L 268 0 Q 280 0 280 12 L 280 30 L 0 30 L 0 12 Q 0 0 12 0 Z" fill="#65a30d"/>
+    <text x="140.0" y="20" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">9. 2D &amp; 3D Vectors</text>
+    <g transform="translate(8,32)">
+      <line x1="48" y1="54" x2="106" y2="54" stroke="#16a34a" stroke-width="2.5"/><line x1="48" y1="54" x2="48" y2="16" stroke="#2563eb" stroke-width="2.5"/><line x1="48" y1="54" x2="82" y2="26" stroke="#dc2626" stroke-width="2"/><text x="184" y="34" text-anchor="middle" font-family="Segoe UI" font-size="14" font-weight="800" fill="#365314">u · v  &amp;  u × v</text><text x="184" y="54" text-anchor="middle" font-family="Segoe UI" font-size="11">Orthogonal Normal</text>
+    </g>
+    <rect x="8" y="114" width="264" height="52" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1"/>
+    <rect x="8" y="114" width="264" height="15" rx="6" fill="#cbd5e1"/>
+    <circle cx="19" cy="121.5" r="4" fill="#2563eb"/><circle cx="22" cy="121.5" r="2.2" fill="#facc15"/>
+    <text x="30" y="125" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#1e293b">Python</text>
+    <text x="15" y="142" font-family="Consolas, Courier New, monospace" font-size="10.2" font-weight="600" fill="#0f172a">dot = sum(a*b for a,b in zip(u,v))</text>
+    <text x="15" y="158" font-family="Consolas, Courier New, monospace" font-size="10.2" font-weight="600" fill="#0f172a">print(dot)</text>
+  </g>
+  <!-- Card 10 -->
+  <g transform="translate(312,554)" filter="url(#softShadow)">
+    <rect width="280" height="174" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+    <path d="M 12 0 L 268 0 Q 280 0 280 12 L 280 30 L 0 30 L 0 12 Q 0 0 12 0 Z" fill="#d97706"/>
+    <text x="140.0" y="20" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">10. Combinatorics &amp; Binomial</text>
+    <g transform="translate(8,32)">
+      <text x="72" y="24" text-anchor="middle" font-family="Consolas" font-size="11" font-weight="700">1</text><text x="72" y="38" text-anchor="middle" font-family="Consolas" font-size="11" font-weight="700">1  2  1</text><text x="72" y="52" text-anchor="middle" font-family="Consolas" font-size="11" font-weight="700">1 3 3 1</text><text x="192" y="44" text-anchor="middle" font-family="Segoe UI" font-size="16" font-weight="800" fill="#92400e">(a + b)ⁿ</text>
+    </g>
+    <rect x="8" y="114" width="264" height="52" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1"/>
+    <rect x="8" y="114" width="264" height="15" rx="6" fill="#cbd5e1"/>
+    <circle cx="19" cy="121.5" r="4" fill="#2563eb"/><circle cx="22" cy="121.5" r="2.2" fill="#facc15"/>
+    <text x="30" y="125" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#1e293b">Python</text>
+    <text x="15" y="142" font-family="Consolas, Courier New, monospace" font-size="10.2" font-weight="600" fill="#0f172a">import math</text>
+    <text x="15" y="158" font-family="Consolas, Courier New, monospace" font-size="10.2" font-weight="600" fill="#0f172a">print(math.comb(5, 2))</text>
+  </g>
+  <!-- Card 11 -->
+  <g transform="translate(604,554)" filter="url(#softShadow)">
+    <rect width="280" height="174" rx="12" fill="#eff6ff" stroke="#0284c7" stroke-width="2"/>
+    <path d="M 12 0 L 268 0 Q 280 0 280 12 L 280 30 L 0 30 L 0 12 Q 0 0 12 0 Z" fill="#0284c7"/>
+    <text x="140.0" y="20" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">11. Bayes &amp; Binomial Dist</text>
+    <g transform="translate(8,32)">
+      <rect x="34" y="42" width="16" height="22" fill="#3b82f6"/><rect x="54" y="26" width="16" height="38" fill="#2563eb"/><rect x="74" y="18" width="16" height="46" fill="#1d4ed8"/><rect x="94" y="30" width="16" height="34" fill="#3b82f6"/><text x="192" y="44" text-anchor="middle" font-family="Segoe UI" font-size="15" font-weight="800" fill="#0c4a6e">P(A | B)</text>
+    </g>
+    <rect x="8" y="114" width="264" height="52" rx="8" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1"/>
+    <rect x="8" y="114" width="264" height="15" rx="6" fill="#cbd5e1"/>
+    <circle cx="19" cy="121.5" r="4" fill="#2563eb"/><circle cx="22" cy="121.5" r="2.2" fill="#facc15"/>
+    <text x="30" y="125" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#1e293b">Python</text>
+    <text x="15" y="142" font-family="Consolas, Courier New, monospace" font-size="10.2" font-weight="600" fill="#0f172a">p = math.comb(n, k) * (0.5**n)</text>
+    <text x="15" y="158" font-family="Consolas, Courier New, monospace" font-size="10.2" font-weight="600" fill="#0f172a">print(round(p, 4))</text>
+  </g>
+    <!-- Card 12: Learning Roadmap -->
+  <g transform="translate(896,554)" filter="url(#softShadow)">
+    <rect width="280" height="174" rx="12" fill="url(#purpleGrad)" stroke="#4c1d95" stroke-width="2"/>
+    <text x="140.0" y="22" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">Learning Roadmap</text>
+    <line x1="14" y1="30" x2="266" y2="30" stroke="#a78bfa" stroke-width="1.2"/>
+    <circle cx="22" cy="48" r="6" fill="#22c55e"/><path d="M 19 48 L 21 50 L 25 45" fill="none" stroke="#fff" stroke-width="1.8"/><text x="34" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#ffffff">1–4 mo: Calculus &amp; Functions</text><circle cx="22" cy="74" r="6" fill="#22c55e"/><path d="M 19 74 L 21 76 L 25 71" fill="none" stroke="#fff" stroke-width="1.8"/><text x="34" y="78" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#ffffff">4–8 mo: Complex, Matrices &amp; Vectors</text><circle cx="22" cy="100" r="6" fill="#22c55e"/><path d="M 19 100 L 21 102 L 25 97" fill="none" stroke="#fff" stroke-width="1.8"/><text x="34" y="104" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#ffffff">8–12 mo: Conics &amp; Probability</text>
+    <rect x="18" y="130" width="244" height="32" rx="16" fill="url(#goldGrad)" stroke="#d97706" stroke-width="1.5"/>
+    <text x="140.0" y="151" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="800" fill="#1e293b">★ Ready for Level 8! ★</text>
+  </g>
+    <!-- Bottom Row -->
+  <g transform="translate(20,746)" filter="url(#softShadow)">
+    <rect width="404" height="134" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <path d="M 12 0 L 392 0 Q 404 0 404 12 L 404 30 L 0 30 L 0 12 Q 0 0 12 0 Z" fill="#16a34a"/>
+    <text x="202" y="20" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">Fun Python Projects</text>
+    <rect x="14" y="38" width="88" height="80" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/><circle cx="58" cy="64" r="14" fill="#2563eb" fill-opacity="0.2" stroke="#2563eb" stroke-width="2"/><circle cx="58" cy="64" r="6" fill="#2563eb"/><text x="58" y="102" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#1e293b">Calculus Lab</text><rect x="110" y="38" width="88" height="80" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/><circle cx="154" cy="64" r="14" fill="#16a34a" fill-opacity="0.2" stroke="#16a34a" stroke-width="2"/><circle cx="154" cy="64" r="6" fill="#16a34a"/><text x="154" y="102" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#1e293b">Matrix Tool</text><rect x="206" y="38" width="88" height="80" rx="8" fill="#ffffff" stroke="#f59e0b" stroke-width="1.8"/><circle cx="250" cy="64" r="14" fill="#f59e0b" fill-opacity="0.2" stroke="#f59e0b" stroke-width="2"/><circle cx="250" cy="64" r="6" fill="#f59e0b"/><text x="250" y="102" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#1e293b">Vector 3D</text><rect x="302" y="38" width="88" height="80" rx="8" fill="#ffffff" stroke="#ec4899" stroke-width="1.8"/><circle cx="346" cy="64" r="14" fill="#ec4899" fill-opacity="0.2" stroke="#ec4899" stroke-width="2"/><circle cx="346" cy="64" r="6" fill="#ec4899"/><text x="346" y="102" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#1e293b">Bayes App</text>
+  </g>
+
+  <g transform="translate(438,746)" filter="url(#softShadow)">
+    <rect width="348" height="134" rx="12" fill="#db2777" stroke="#9d174d" stroke-width="2"/>
+    <text x="174" y="24" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="800" fill="#ffffff">Key Takeaways</text>
+    <circle cx="24" cy="48" r="6" fill="#22c55e"/><path d="M 21 48 L 23 50 L 27 45" fill="none" stroke="#fff" stroke-width="1.7"/><text x="36" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#ffffff">Connect math to motion</text><circle cx="24" cy="68" r="6" fill="#22c55e"/><path d="M 21 68 L 23 70 L 27 65" fill="none" stroke="#fff" stroke-width="1.7"/><text x="36" y="72" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#ffffff">Visualise in 2D &amp; 3D</text><circle cx="24" cy="88" r="6" fill="#22c55e"/><path d="M 21 88 L 23 90 L 27 85" fill="none" stroke="#fff" stroke-width="1.7"/><text x="36" y="92" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#ffffff">Compute &amp; verify</text><circle cx="24" cy="108" r="6" fill="#22c55e"/><path d="M 21 108 L 23 110 L 27 105" fill="none" stroke="#fff" stroke-width="1.7"/><text x="36" y="112" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#ffffff">Prepare for formal proofs</text>
+    <circle cx="304" cy="78" r="24" fill="#fde047" stroke="#f59e0b" stroke-width="2"/>
+    <rect x="296" y="100" width="16" height="10" rx="2" fill="#64748b"/>
+  </g>
+
+  <g transform="translate(800,746)" filter="url(#softShadow)">
+    <rect width="380" height="134" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+    <path d="M 12 0 L 368 0 Q 380 0 380 12 L 380 30 L 0 30 L 0 12 Q 0 0 12 0 Z" fill="#0284c7"/>
+    <text x="190" y="20" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">Next Step</text>
+    <!-- Rocket -->
+    <g transform="translate(26,56)">
+      <ellipse cx="26" cy="28" rx="18" ry="12" transform="rotate(-35 26 28)" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
+      <circle cx="30" cy="24" r="5" fill="#bae6fd"/>
+      <polygon points="8,44 2,52 16,46" fill="#facc15"/>
+    </g>
+    <text x="206" y="62" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Age 18–22 — Bachelor&#x27;s:</text><text x="206" y="82" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Real Analysis, Abstract</text><text x="206" y="102" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Algebra &amp; Formal Proof!</text>
+    <path d="M 334 78 L 352 78 L 352 70 L 366 84 L 352 98 L 352 90 L 334 90 Z" fill="#38bdf8" stroke="#0369a1" stroke-width="1.5"/>
+  </g>
+</svg>
